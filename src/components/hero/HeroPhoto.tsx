@@ -73,15 +73,21 @@ export function HeroPhoto() {
     };
   }, []);
 
+  // `fill` needs a relative/absolute parent; the frame around this is
+  // sticky from 720px up, which next/image warns about. This inner box
+  // gives it one without touching the sticky element. No overflow here:
+  // clipping the scaled image would bring back a hard left edge.
   return (
-    <Image
-      ref={imgRef}
-      src="/images/bibek/hero-bibek.jpg"
-      alt="Bibek Sigdel"
-      fill
-      priority
-      sizes="(min-width: 720px) 50vw, 100vw"
-      className="hero-photo-fade origin-center bg-secondary object-cover object-[48%_24%] min-[720px]:object-[48%_26%]"
-    />
+    <div className="absolute inset-0">
+      <Image
+        ref={imgRef}
+        src="/images/bibek/hero-bibek.jpg"
+        alt="Bibek Sigdel"
+        fill
+        priority
+        sizes="(min-width: 720px) 50vw, 100vw"
+        className="hero-photo-fade origin-center bg-secondary object-cover object-[48%_24%] min-[720px]:object-[48%_26%]"
+      />
+    </div>
   );
 }
