@@ -193,3 +193,14 @@
     animation: none;
   }
 }
+/* hero photograph: dissolves into the paper rather than meeting it at an edge */
+.hero-photo-fade{
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16%);
+          mask-image:linear-gradient(to bottom,transparent 0,#000 16%);
+}
+@media (min-width:720px){
+  .hero-photo-fade{
+    -webkit-mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.25) 10%,#000 30%);
+            mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.25) 10%,#000 30%);
+  }
+}

@@ -5,6 +5,7 @@ import { HtmlBracketsIllustration } from "@/components/becoming/reading/illustra
 import { ChairsIllustration } from "@/components/story/ChairsIllustration";
 import { ClosedDoorIllustration } from "@/components/story/ClosedDoorIllustration";
 import { DeskIllustration } from "@/components/story/DeskIllustration";
+import { EmptyRoomIllustration } from "@/components/story/EmptyRoomIllustration";
 import { NokiaPhoneIllustration } from "@/components/story/NokiaPhoneIllustration";
 import { RoomIllustration } from "@/components/story/RoomIllustration";
 import { WindowSeatIllustration } from "@/components/story/WindowSeatIllustration";
@@ -64,8 +65,9 @@ export const HOME_CHAPTERS: HomeChapter[] = [
   {
     number: "06",
     title: "No Room For Me",
-    description: "There was no room for me. Would I get a bed.",
+    description: "There was no room for me. Would I get a bed?",
     href: "/becoming/no-room-for-me",
+    illustration: EmptyRoomIllustration,
   },
   {
     number: "07",

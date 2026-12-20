@@ -40,7 +40,7 @@ export function CurrentJourneySection() {
         <div className="mt-14 lg:mt-24 lg:grid lg:grid-cols-[330px_1fr] lg:items-start lg:gap-x-[72px] xl:grid-cols-[380px_1fr] xl:gap-x-24">
           <CarryingPanel
             items={CARRYING_ITEMS}
-            photoSrc="/images/carrying/desk.jpg"
+            photoSrc="/images/carrying/carrying-winter.jpg"
             photoAlt="Bibek working at his desk, laptop open beside a second monitor"
           />
 

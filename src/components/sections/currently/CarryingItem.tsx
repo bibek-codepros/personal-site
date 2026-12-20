@@ -158,19 +158,23 @@ export function CarryingItem({
 
       <span className={styles.glyph}>{GLYPHS[thought.glyph]}</span>
 
-      {thought.body.kind === "prose" ? (
-        <p className="max-w-[44ch] font-heading text-base leading-[1.95] text-foreground md:text-[17.5px]">
-          {thought.body.lead}
-          <span className="text-muted-foreground">{thought.body.dim}</span>
-        </p>
-      ) : (
-        <ReframeMorph
-          ref={morphRef}
-          lineAWords={thought.body.lineAWords}
-          lineBWords={thought.body.lineBWords}
-          tail={thought.body.tail}
-        />
-      )}
+      {/* One prose element for every item, so the reframe (item 04) gets the
+          exact same type, size and first-foreground / rest-muted treatment. */}
+      <p className="max-w-[44ch] font-heading text-base leading-[1.95] text-foreground md:text-[17.5px]">
+        {thought.body.kind === "prose" ? (
+          <>
+            {thought.body.lead}
+            <span className="text-muted-foreground">{thought.body.dim}</span>
+          </>
+        ) : (
+          <ReframeMorph
+            ref={morphRef}
+            lineAWords={thought.body.lineAWords}
+            lineBWords={thought.body.lineBWords}
+            tail={thought.body.tail}
+          />
+        )}
+      </p>
 
       <p className="mt-[18px] font-mono text-[11px] leading-[1.95] text-muted-foreground md:text-[11.5px]">
         {thought.receipts}

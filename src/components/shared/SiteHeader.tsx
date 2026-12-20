@@ -8,9 +8,10 @@ type SiteHeaderProps = {
   /** The section the reader is already in — passed straight through to
    *  QuietNav. */
   current?: "home" | "becoming" | "notebook" | "contact";
-  /** "minimal" is logo-only, no destination links — for the homepage,
-   *  where the Hero already carries the page's opening. */
-  variant?: "default" | "minimal";
+  /** "minimal" is logo-only, no destination links. "home" is the
+   *  homepage's bar: logo and links, left-aligned to the page edge rather
+   *  than centred, no rule underneath (HomeTopBar supplies the chrome). */
+  variant?: "default" | "minimal" | "home";
   className?: string;
 };
 
@@ -29,7 +30,7 @@ const LOGO_LINK_CLASSES =
  * reading column (Becoming/Notebook) — regardless of how wide or narrow
  * the page around it is, so the logo and nav land at the same horizontal
  * position on every page rather than drifting with each page's own
- * content width. The `minimal` variant (homepage) deliberately skips the
+ * content width. The `minimal` and `home` variants deliberately skip the
  * centering: it's a left-aligned masthead sitting in normal flow above
  * Hero's own left-aligned content, not a floating badge.
  */
@@ -53,6 +54,7 @@ export function SiteHeader({ current, variant = "default", className }: SiteHead
         />
       </Link>
       {variant === "default" && <QuietNav current={current} />}
+      {variant === "home" && <QuietNav variant="bar" />}
     </div>
   );
 }

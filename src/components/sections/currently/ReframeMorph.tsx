@@ -97,12 +97,14 @@ export const ReframeMorph = forwardRef<ReframeMorphHandle, ReframeMorphProps>(
       },
     }));
 
+    // Type and size come from the parent prose <p>. Colour follows the other
+    // items: the first line in the foreground, the rest muted.
     return (
       <span className="block">
-        <span className="block whitespace-nowrap text-muted-foreground">
+        <span className="block whitespace-nowrap">
           {renderWords(lineAWords, wordsA)}
         </span>
-        <span className="block whitespace-nowrap text-foreground">
+        <span className="block whitespace-nowrap text-muted-foreground">
           {renderWords(lineBWords, wordsB)}
           <span className="inline-block" ref={tailRef}>
             {" " + tail}
