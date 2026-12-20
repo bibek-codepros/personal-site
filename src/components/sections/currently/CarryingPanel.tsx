@@ -49,6 +49,14 @@ export function CarryingPanel({ items, photoSrc, photoAlt }: CarryingPanelProps)
     const rows = rowRefs.current.filter(
       (el): el is HTMLLIElement => el !== null,
     );
+    // Tracking depends on markup, not refs: if the items are ever restructured
+    // away from `data-carrying-item`, say so in development instead of failing
+    // silently. Stripped from production builds.
+    if (process.env.NODE_ENV !== "production" && !itemEls.length) {
+      console.warn(
+        "[CarryingPanel] No [data-carrying-item] elements found in the grid — scroll tracking is disabled.",
+      );
+    }
     if (!itemEls.length || !rows.length) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -67,7 +75,14 @@ export function CarryingPanel({ items, photoSrc, photoAlt }: CarryingPanelProps)
     const setActive = (i: number) => {
       if (i === activeIndex) return;
       activeIndex = i;
-      rows.forEach((row, k) => row.classList.toggle("on", k === i));
+      // Visual and announced state change together so they can't drift.
+      // "true", not "step": these are concurrent areas of work, not a sequence.
+      rows.forEach((row, k) => {
+        const isActive = k === i;
+        row.classList.toggle("on", isActive);
+        if (isActive) row.setAttribute("aria-current", "true");
+        else row.removeAttribute("aria-current");
+      });
       if (labelList) {
         const step =
           labelList.firstElementChild instanceof HTMLElement
@@ -193,12 +208,16 @@ export function CarryingPanel({ items, photoSrc, photoAlt }: CarryingPanelProps)
       </div>
 
       <figure ref={figureRef} className={styles.figure}>
+        {/* The photograph is landscape (1100×865) cropped into a 4:5 frame,
+            so object-cover draws it ~1.59× wider than the frame (1.25 ×
+            1100/865). `sizes` describes that drawn width, not the frame's —
+            otherwise the browser picks a variant too narrow and upscales it. */}
         <Image
           src={photoSrc}
           alt={photoAlt}
-          width={900}
-          height={1125}
-          sizes="(min-width: 1280px) 380px, (min-width: 1024px) 330px, 100vw"
+          width={1100}
+          height={865}
+          sizes="(min-width: 1280px) 604px, (min-width: 1024px) 525px, 159vw"
         />
         <span className={styles.fmask} aria-hidden="true" />
       </figure>

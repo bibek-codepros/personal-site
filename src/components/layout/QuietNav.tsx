@@ -14,11 +14,18 @@ type QuietNavProps = {
    *  than the rest, not as a plain unclickable label: on a live site,
    *  "current" still needs to read at a glance, not just be inert. */
   current?: (typeof ITEMS)[number]["key"];
+  /** "bar" is the homepage's fixed top bar: sentence-case 14px links,
+   *  no "Home" item (the logo beside it already goes home). It has to fit
+   *  in the 56% of the width left clear of the hero photograph. */
+  variant?: "quiet" | "bar";
   className?: string;
 };
 
 const LINK_CLASSES =
   "rounded-sm text-xs font-medium tracking-[0.15em] text-muted-foreground uppercase transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+
+const BAR_LINK_CLASSES =
+  "rounded-sm text-sm text-foreground transition-colors hover:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 
 const CURRENT_CLASSES =
   "rounded-sm text-xs font-semibold tracking-[0.15em] text-foreground uppercase";
@@ -29,7 +36,19 @@ const CURRENT_CLASSES =
  * purpose: the two aren't redundant, this is the explicit navigation
  * item, the logo is the signature.
  */
-export function QuietNav({ current, className }: QuietNavProps) {
+export function QuietNav({ current, variant = "quiet", className }: QuietNavProps) {
+  if (variant === "bar") {
+    return (
+      <nav aria-label="Site" className={cn("flex items-center gap-x-[26px]", className)}>
+        {ITEMS.filter((item) => item.key !== "home").map((item) => (
+          <Link key={item.key} href={item.href} className={BAR_LINK_CLASSES}>
+            {item.label}
+          </Link>
+        ))}
+      </nav>
+    );
+  }
+
   return (
     <nav
       aria-label="Site"

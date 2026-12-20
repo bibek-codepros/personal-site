@@ -1,0 +1,39 @@
+/*
+ * The Today section's motion layer. Everything here is opt-in: the plain
+ * rules (no .anim on the root) are the settled, fully visible state, so
+ * no-JS and prefers-reduced-motion both render the finished section.
+ */
+
+/* the live dot under the heading breathes — only if motion is welcome */
+@media (prefers-reduced-motion: no-preference) {
+  .dot {
+    animation: breathe 3.6s ease-in-out infinite;
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.28;
+  }
+}
+
+/* Reveal. `.anim` is added to the root by JS (never with reduced motion);
+   `.in` is added per element by an IntersectionObserver, with a failsafe.
+   The delay is a per-element custom property set in the markup. */
+.root:global(.anim) .rv {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--rv-delay, 0ms);
+}
+
+.root:global(.anim) .rv:global(.in) {
+  opacity: 1;
+  transform: none;
+}

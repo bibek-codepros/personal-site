@@ -1,6 +1,6 @@
 /**
- * The four things currently occupying his working life. Present tense,
- * specific, unresolved — proper nouns (Code Pros, 2D Plus) instead of the
+ * The five things currently occupying his working life. Present tense,
+ * specific, unresolved — proper nouns (Code Pros, SUQO, 2D Plus) instead of the
  * abstract categories the chapters and the Today section already cover.
  *
  * Content is authored exactly as approved — do not rephrase for polish.
@@ -26,7 +26,7 @@ export type CarryingThought = {
   kicker: string;
   /** Hand-broken lines — never re-wrapped by the container. */
   headline: readonly string[];
-  glyph: "log" | "loop" | "people" | "check";
+  glyph: "log" | "recurrence" | "loop" | "people" | "check";
   body: CarryingBody;
   receipts: string;
 };
@@ -47,7 +47,24 @@ export const CARRYING_ITEMS: readonly CarryingThought[] = [
       dim: "Keeping it working after the people who built it move on is the harder part.",
     },
     receipts:
-      "project knowledge hubs · QA checklists · maintenance reports · handover notes",
+      "a handover note · a QA checklist · a maintenance report · the person who comes after",
+  },
+  {
+    contentsLabel: "Moving someone\u2019s billing",
+    caption: [
+      "the way a business already gets paid,",
+      "and the month it agrees to change that",
+    ],
+    kicker: "SUQO · Subscriptions, onboarding, support",
+    headline: ["Why would anyone change", "how they get paid?"],
+    glyph: "recurrence",
+    body: {
+      kind: "prose",
+      lead: "Every business already has a way of getting paid \u2014 often a spreadsheet and a reminder someone sends by hand. ",
+      dim: "Most of the work is the switch itself: the first cycle, the questions, the things nobody thought to ask.",
+    },
+    receipts:
+      "a spreadsheet · a payment link · a reminder nobody wants to send · the first cycle",
   },
   {
     contentsLabel: "Removing the step in the middle",
@@ -61,7 +78,7 @@ export const CARRYING_ITEMS: readonly CarryingThought[] = [
       dim: "What they don\u2019t have is anything connecting them.",
     },
     receipts:
-      "invoice and document processing · reporting pipelines · API integrations",
+      "an invoice typed in twice · two systems that don\u2019t talk · a report that writes itself · the hour it gives back",
   },
   {
     contentsLabel: "Working with people",
@@ -94,6 +111,6 @@ export const CARRYING_ITEMS: readonly CarryingThought[] = [
       lead: "I decide faster than I used to. ",
       dim: "The habit worth keeping is the one that costs a little time.",
     },
-    receipts: "design reviews · rollback plans · postmortems · second opinions",
+    receipts: "a decision made too fast · a rollback plan · a postmortem · the second opinion I almost skipped",
   },
 ] as const;

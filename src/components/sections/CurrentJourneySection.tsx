@@ -8,10 +8,10 @@ import { CarryingPanel } from "./currently/CarryingPanel";
 import { CARRYING_ITEMS } from "./currently/currently.data";
 
 /**
- * What Bibek is concretely inside right now — four present-tense problems,
+ * What Bibek is concretely inside right now — present-tense problems,
  * each ending in a question he hasn't answered yet.
  *
- * A single photograph stays pinned in the left column while the four items
+ * A single photograph stays pinned in the left column while the items
  * scroll past it; a contents list and progress bar (both sticky-panel-only,
  * hidden below `lg` — see CarryingPanel) track which one is being read.
  * Every settled state is complete and correct before any motion runs: the
@@ -34,13 +34,13 @@ export function CurrentJourneySection() {
           constrained={false}
           className="mt-[18px] max-w-[44ch] text-base md:mt-[22px] md:text-lg"
         >
-          Four things I&rsquo;m in the middle of. None of them finished.
+          Things I&rsquo;m in the middle of. None of them finished.
         </Paragraph>
 
         <div className="mt-14 lg:mt-24 lg:grid lg:grid-cols-[330px_1fr] lg:items-start lg:gap-x-[72px] xl:grid-cols-[380px_1fr] xl:gap-x-24">
           <CarryingPanel
             items={CARRYING_ITEMS}
-            photoSrc="/images/carrying/desk.jpg"
+            photoSrc="/images/carrying/carrying-winter.jpg"
             photoAlt="Bibek working at his desk, laptop open beside a second monitor"
           />
 

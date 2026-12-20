@@ -6,7 +6,7 @@ import { Heading } from "@/components/typography/Heading";
 import { Signature } from "@/components/typography/Signature";
 
 const FOOTER_NAV = [
-  { label: "Stories", href: "/becoming" },
+  { label: "Becoming", href: "/becoming" },
   { label: "Notebook", href: "/notebook" },
   { label: "Today", href: "/#today" },
   { label: "Contact", href: "/contact" },

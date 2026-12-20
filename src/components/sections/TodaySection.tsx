@@ -1,41 +1,27 @@
-import { FadeIn } from "@/components/animations/FadeIn";
-import { MOTION } from "@/components/animations/variants";
-import { Container } from "@/components/layout/Container";
-import { Section } from "@/components/layout/Section";
-import { Heading } from "@/components/typography/Heading";
-import { Paragraph } from "@/components/typography/Paragraph";
+import { TodayDay } from "./today/TodayDay";
 
-/** A short, present-tense pause. Never an ending — only where it is right now. */
+/**
+ * One ordinary day in Kathmandu — the ordinary personal present.
+ *
+ * The section has its own ground: a near-white paper, lighter than the
+ * Window Seat above and the footer below, with a hairline above it, so
+ * arriving here feels like arriving somewhere rather than the page simply
+ * continuing.
+ *
+ * A plain <section> rather than the Section primitive: its md: spacing
+ * would outrank this section's 900px breakpoint in the generated CSS.
+ *
+ * `id="today"` is the target of the footer's `/#today` link. It lives here
+ * and nowhere else.
+ */
 export function TodaySection() {
   return (
-    <Section
+    <section
       id="today"
-      spacing="md"
-      background="card"
       aria-labelledby="today-heading"
+      className="border-t border-border bg-[linear-gradient(to_bottom,#ffffff_0%,#fdfcfa_100%)] px-6 pb-[112px] min-[900px]:px-10 min-[900px]:pb-[150px]"
     >
-      <Container>
-        <div className="max-w-[720px] space-y-6">
-          <FadeIn distance={MOTION.whisper.distance} duration={MOTION.whisper.duration}>
-            <Heading id="today-heading" variant="section">
-              Today
-            </Heading>
-            <div className="mt-6 space-y-6">
-              <Paragraph constrained={false}>
-                I&rsquo;m still learning. Still building. Still making
-                mistakes. Still asking questions. Still becoming.
-              </Paragraph>
-              <Paragraph constrained={false}>
-                Every project teaches something. Every conversation changes
-                something. Every chapter opens another.
-              </Paragraph>
-              <Paragraph constrained={false}>
-                I hope that&rsquo;s always true.
-              </Paragraph>
-            </div>
-          </FadeIn>
-        </div>
-      </Container>
-    </Section>
+      <TodayDay />
+    </section>
   );
 }
