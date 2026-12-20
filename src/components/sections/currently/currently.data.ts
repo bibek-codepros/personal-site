@@ -47,7 +47,7 @@ export const CARRYING_ITEMS: readonly CarryingThought[] = [
       dim: "Keeping it working after the people who built it move on is the harder part.",
     },
     receipts:
-      "project knowledge hubs · QA checklists · maintenance reports · handover notes",
+      "a handover note · a QA checklist · a maintenance report · the person who comes after",
   },
   {
     contentsLabel: "Moving someone\u2019s billing",
@@ -64,7 +64,7 @@ export const CARRYING_ITEMS: readonly CarryingThought[] = [
       dim: "Most of the work is the switch itself: the first cycle, the questions, the things nobody thought to ask.",
     },
     receipts:
-      "onboarding calls · billing migrations · first-cycle support · merchant feedback",
+      "a spreadsheet · a payment link · a reminder nobody wants to send · the first cycle",
   },
   {
     contentsLabel: "Removing the step in the middle",
@@ -78,7 +78,7 @@ export const CARRYING_ITEMS: readonly CarryingThought[] = [
       dim: "What they don\u2019t have is anything connecting them.",
     },
     receipts:
-      "invoice and document processing · reporting pipelines · API integrations",
+      "an invoice typed in twice · two systems that don\u2019t talk · a report that writes itself · the hour it gives back",
   },
   {
     contentsLabel: "Working with people",
@@ -111,6 +111,6 @@ export const CARRYING_ITEMS: readonly CarryingThought[] = [
       lead: "I decide faster than I used to. ",
       dim: "The habit worth keeping is the one that costs a little time.",
     },
-    receipts: "design reviews · rollback plans · postmortems · second opinions",
+    receipts: "a decision made too fast · a rollback plan · a postmortem · the second opinion I almost skipped",
   },
 ] as const;

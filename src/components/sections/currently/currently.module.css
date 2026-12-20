@@ -200,24 +200,37 @@
   transform: translateY(0);
 }
 
+/* The glyph grew from 32px to 36px (base) / 44px (≥1024). Its bottom margin
+   shrinks by the same amount so headline → prose spacing is unchanged. */
 .glyph {
   display: block;
-  margin: 24px 0 16px;
+  margin: 24px 0 12px;
 }
 .glyph svg {
   display: block;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   overflow: visible;
+}
+@media (min-width: 64rem) {
+  .glyph {
+    margin-bottom: 4px;
+  }
+  .glyph svg {
+    width: 44px;
+    height: 44px;
+  }
 }
 .glyph path,
 .glyph circle {
   fill: none;
   stroke: var(--foreground);
-  stroke-width: 1.15;
+  stroke-width: 1.75;
 }
-.glyphGold {
+/* Compound selector so this beats the default stroke-width above. */
+.glyph .glyphGold {
   stroke: var(--gold);
+  stroke-width: 2.25;
 }
 .item:global(.anim) .glyph path {
   stroke-dasharray: var(--len, 120);

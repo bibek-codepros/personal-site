@@ -34,7 +34,7 @@ export function CurrentJourneySection() {
           constrained={false}
           className="mt-[18px] max-w-[44ch] text-base md:mt-[22px] md:text-lg"
         >
-          Four things I&rsquo;m in the middle of. None of them finished.
+          Things I&rsquo;m in the middle of. None of them finished.
         </Paragraph>
 
         <div className="mt-14 lg:mt-24 lg:grid lg:grid-cols-[330px_1fr] lg:items-start lg:gap-x-[72px] xl:grid-cols-[380px_1fr] xl:gap-x-24">
