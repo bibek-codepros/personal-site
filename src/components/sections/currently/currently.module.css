@@ -10,7 +10,7 @@
  * prefers-reduced-motion, both fall through to exactly that with no extra
  * branching required.
  *
- * Item 03's reframe has no rules here — it's driven entirely by the Web
+ * The Hiring item's reframe has no rules here — it's driven entirely by the Web
  * Animations API in ReframeMorph, which never touches these classes.
  */
 
@@ -20,9 +20,13 @@
 
 /* No position rule here: Tailwind's `lg:sticky` on this element must win,
    and a same-specificity `position` declared here would beat it by source
-   order regardless. This bare rule only exists so the class token below is
-   recognized as a local name for the compound :global() selectors that use it. */
+   order regardless. This rule only exists so the class token below is
+   recognized as a local name for the compound :global() selectors that use it.
+   The custom property is inert — nothing reads it. It is here so a CSS
+   minifier never sees an empty rule and strips it. Never replace it with
+   `position`. */
 .panel {
+  --carrying-panel: 1;
 }
 
 .idx {
@@ -104,6 +108,32 @@
   object-fit: cover;
 }
 
+/* Short viewports only: the pinned panel (88px from the top) must never run
+   past the bottom of the screen and cut the caption off. Capped, the
+   photograph absorbs the difference by cropping; at normal heights the cap
+   is never reached and the 4:5 photograph is untouched. No `position` here —
+   see the .panel note above. */
+@media (min-width: 64rem) {
+  .panel {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 120px);
+  }
+  .idx,
+  .label {
+    flex: none;
+  }
+  .figure {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .figure img {
+    flex: 0 1 auto;
+    min-height: 0;
+  }
+}
+
 /* Default state hides nothing: the mask only exists once .anim is present,
    so no-JS and prefers-reduced-motion both show the photograph immediately. */
 .fmask {
@@ -122,7 +152,7 @@
   transform: scaleY(0);
 }
 
-/* museum label: all four captions exist, the active one sits in the window */
+/* museum label: every caption exists, the active one sits in the window */
 .label {
   margin-top: 12px;
   height: 44px;

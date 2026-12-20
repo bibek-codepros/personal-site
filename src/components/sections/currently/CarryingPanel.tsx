@@ -49,6 +49,14 @@ export function CarryingPanel({ items, photoSrc, photoAlt }: CarryingPanelProps)
     const rows = rowRefs.current.filter(
       (el): el is HTMLLIElement => el !== null,
     );
+    // Tracking depends on markup, not refs: if the items are ever restructured
+    // away from `data-carrying-item`, say so in development instead of failing
+    // silently. Stripped from production builds.
+    if (process.env.NODE_ENV !== "production" && !itemEls.length) {
+      console.warn(
+        "[CarryingPanel] No [data-carrying-item] elements found in the grid — scroll tracking is disabled.",
+      );
+    }
     if (!itemEls.length || !rows.length) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -67,7 +75,14 @@ export function CarryingPanel({ items, photoSrc, photoAlt }: CarryingPanelProps)
     const setActive = (i: number) => {
       if (i === activeIndex) return;
       activeIndex = i;
-      rows.forEach((row, k) => row.classList.toggle("on", k === i));
+      // Visual and announced state change together so they can't drift.
+      // "true", not "step": these are concurrent areas of work, not a sequence.
+      rows.forEach((row, k) => {
+        const isActive = k === i;
+        row.classList.toggle("on", isActive);
+        if (isActive) row.setAttribute("aria-current", "true");
+        else row.removeAttribute("aria-current");
+      });
       if (labelList) {
         const step =
           labelList.firstElementChild instanceof HTMLElement

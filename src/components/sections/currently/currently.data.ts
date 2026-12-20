@@ -1,6 +1,6 @@
 /**
- * The four things currently occupying his working life. Present tense,
- * specific, unresolved — proper nouns (Code Pros, 2D Plus) instead of the
+ * The five things currently occupying his working life. Present tense,
+ * specific, unresolved — proper nouns (Code Pros, SUQO, 2D Plus) instead of the
  * abstract categories the chapters and the Today section already cover.
  *
  * Content is authored exactly as approved — do not rephrase for polish.
@@ -26,7 +26,7 @@ export type CarryingThought = {
   kicker: string;
   /** Hand-broken lines — never re-wrapped by the container. */
   headline: readonly string[];
-  glyph: "log" | "loop" | "people" | "check";
+  glyph: "log" | "recurrence" | "loop" | "people" | "check";
   body: CarryingBody;
   receipts: string;
 };
@@ -48,6 +48,23 @@ export const CARRYING_ITEMS: readonly CarryingThought[] = [
     },
     receipts:
       "project knowledge hubs · QA checklists · maintenance reports · handover notes",
+  },
+  {
+    contentsLabel: "Moving someone\u2019s billing",
+    caption: [
+      "the way a business already gets paid,",
+      "and the month it agrees to change that",
+    ],
+    kicker: "SUQO · Subscriptions, onboarding, support",
+    headline: ["Why would anyone change", "how they get paid?"],
+    glyph: "recurrence",
+    body: {
+      kind: "prose",
+      lead: "Every business already has a way of getting paid \u2014 often a spreadsheet and a reminder someone sends by hand. ",
+      dim: "Most of the work is the switch itself: the first cycle, the questions, the things nobody thought to ask.",
+    },
+    receipts:
+      "onboarding calls · billing migrations · first-cycle support · merchant feedback",
   },
   {
     contentsLabel: "Removing the step in the middle",

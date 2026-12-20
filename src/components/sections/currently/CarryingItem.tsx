@@ -20,6 +20,20 @@ const GLYPHS: Record<CarryingThought["glyph"], ReactNode> = {
       />
     </svg>
   ),
+  // Recurrence: a baseline and four evenly spaced billing periods.
+  recurrence: (
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path style={{ "--len": 26 } as CSSProperties} d="M3 25H29" />
+      <path style={{ "--len": 8 } as CSSProperties} d="M7 25V17" />
+      <path style={{ "--len": 8 } as CSSProperties} d="M14 25V17" />
+      <path style={{ "--len": 8 } as CSSProperties} d="M21 25V17" />
+      <path
+        className={styles.glyphGold}
+        style={{ "--len": 8 } as CSSProperties}
+        d="M28 25V17"
+      />
+    </svg>
+  ),
   loop: (
     <svg viewBox="0 0 32 32" aria-hidden="true">
       <circle cx="4" cy="16" r="2.8" />

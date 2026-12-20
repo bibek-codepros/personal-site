@@ -8,10 +8,10 @@ import { CarryingPanel } from "./currently/CarryingPanel";
 import { CARRYING_ITEMS } from "./currently/currently.data";
 
 /**
- * What Bibek is concretely inside right now — four present-tense problems,
+ * What Bibek is concretely inside right now — present-tense problems,
  * each ending in a question he hasn't answered yet.
  *
- * A single photograph stays pinned in the left column while the four items
+ * A single photograph stays pinned in the left column while the items
  * scroll past it; a contents list and progress bar (both sticky-panel-only,
  * hidden below `lg` — see CarryingPanel) track which one is being read.
  * Every settled state is complete and correct before any motion runs: the
