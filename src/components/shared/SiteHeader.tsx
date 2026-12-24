@@ -43,10 +43,10 @@ export function SiteHeader({ current, variant = "default", className }: SiteHead
         className
       )}
     >
-      <Link href="/" aria-label="Back to Home" className={LOGO_LINK_CLASSES}>
+      <Link href="/" aria-label="Bibek Sigdel, back to Home" className={LOGO_LINK_CLASSES}>
         <Image
           src="/brand/bibek-dark.svg"
-          alt=""
+          alt="Bibek Sigdel"
           width={483}
           height={100}
           priority
