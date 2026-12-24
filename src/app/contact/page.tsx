@@ -8,8 +8,9 @@ import { Section } from "@/components/layout/Section";
 import { SiteHeader } from "@/components/shared/SiteHeader";
 import { pageMetadata } from "@/lib/site";
 
-const title = "Let's Talk | Bibek Sigdel";
-const description = "Not about projects first. About people.";
+const title = "Contact Bibek Sigdel | Start a Conversation";
+const description =
+  "Not about projects first. About people. If you have something you're building, thinking about, or trying to figure out, tell me a little about it.";
 
 export const metadata: Metadata = {
   title,

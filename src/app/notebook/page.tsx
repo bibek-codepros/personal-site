@@ -8,7 +8,7 @@ import { VolumeHero } from "@/components/notebook/VolumeHero";
 import { getAllVolumes } from "@/lib/notebook";
 import { pageMetadata } from "@/lib/site";
 
-const title = "Notebook | Bibek Sigdel";
+const title = "Notebook — Notes & Personal Stories by Bibek Sigdel";
 const description =
   "The Notebook — small memories, honestly written. Not a blog. A collection of the moments that quietly shaped a life.";
 

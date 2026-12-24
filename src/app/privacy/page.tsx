@@ -7,7 +7,7 @@ import { Heading } from "@/components/typography/Heading";
 import { Paragraph } from "@/components/typography/Paragraph";
 import { pageMetadata } from "@/lib/site";
 
-const title = "Privacy | Bibek Sigdel";
+const title = "Privacy Policy | itsbibek.com";
 const description =
   "How HOME handles the information you share here — written plainly, describing exactly what this site does.";
 

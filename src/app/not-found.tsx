@@ -8,6 +8,8 @@ import { SiteHeader } from "@/components/shared/SiteHeader";
 
 export const metadata: Metadata = {
   title: "Page Not Found | Bibek Sigdel",
+  // Without this, a missing page inherits the homepage's canonical.
+  alternates: { canonical: null },
 };
 
 /** The one moment HOME can't avoid being a website. Kept as quiet as
@@ -21,7 +23,7 @@ export default function NotFound() {
       </Container>
       <Container size="md" className="flex flex-1 items-center">
         <div>
-          <EmptyState message="This page doesn't exist here." />
+          <EmptyState as="h1" message="This page doesn't exist here." />
           <div className="mt-8">
             <Button href="/" variant="primary" size="lg">
               Back to Home →

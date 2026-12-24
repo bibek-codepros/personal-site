@@ -104,6 +104,8 @@ export const ReframeMorph = forwardRef<ReframeMorphHandle, ReframeMorphProps>(
         <span className="block whitespace-nowrap">
           {renderWords(lineAWords, wordsA)}
         </span>
+        {/* Keeps the two questions apart as text; not visible between blocks. */}
+        {" "}
         <span className="block whitespace-nowrap text-muted-foreground">
           {renderWords(lineBWords, wordsB)}
           <span className="inline-block" ref={tailRef}>

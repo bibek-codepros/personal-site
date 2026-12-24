@@ -7,10 +7,13 @@ import { OneMinuteStorySection } from "@/components/sections/OneMinuteStorySecti
 import { QuoteMomentSection } from "@/components/sections/QuoteMomentSection";
 import { TodaySection } from "@/components/sections/TodaySection";
 import { WindowSeatSection } from "@/components/sections/WindowSeatSection";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { homeStructuredData } from "@/lib/structuredData";
 
 export default function Home() {
   return (
     <>
+      <JsonLd data={homeStructuredData()} />
       <Hero />
       <QuoteMomentSection />
       <OneMinuteStorySection />

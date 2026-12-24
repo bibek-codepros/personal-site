@@ -5,14 +5,18 @@ import { FadeIn } from "@/components/animations/FadeIn";
 import { NoteHeader } from "@/components/notebook/NoteHeader";
 import { NoteNavigation } from "@/components/notebook/NoteNavigation";
 import { NoteRenderer } from "@/components/notebook/NoteRenderer";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { NOTE_DESCRIPTIONS } from "@/content/notebookMeta";
 import { NOTE_VISUALS } from "@/content/notebookVisuals";
 import {
   getAdjacentNotes,
   getAllNoteParams,
   getNoteBySlug,
   getVolumeBySlug,
+  type Note,
 } from "@/lib/notebook";
 import { pageMetadata } from "@/lib/site";
+import { articleStructuredData } from "@/lib/structuredData";
 import { cn } from "@/lib/utils";
 
 type NotePageProps = {
@@ -23,15 +27,18 @@ export function generateStaticParams() {
   return getAllNoteParams();
 }
 
+/** A note without a written description falls back to its own title. */
+function noteDescription(volumeSlug: string, note: Note): string {
+  return NOTE_DESCRIPTIONS[volumeSlug]?.[note.slug] ?? note.title;
+}
+
 export async function generateMetadata({ params }: NotePageProps): Promise<Metadata> {
   const { volume: volumeSlug, slug } = await params;
   const note = getNoteBySlug(volumeSlug, slug);
   if (!note) return {};
 
-  const title = `${note.title} — Notebook | Bibek Sigdel`;
-  // No note currently has its own excerpt or description in frontmatter,
-  // so the title is the only existing text honest to fall back to here.
-  const description = note.title;
+  const title = `${note.title} | Notebook — Bibek Sigdel`;
+  const description = noteDescription(volumeSlug, note);
 
   return {
     title,
@@ -50,24 +57,33 @@ export default async function NotePage({ params }: NotePageProps) {
   const noteVisual = NOTE_VISUALS[note.slug];
 
   return (
-    <div className="mx-auto max-w-[680px] px-6 py-16 md:py-24">
-      <NoteHeader note={note} volume={volume} />
+    <>
+      <JsonLd
+        data={articleStructuredData({
+          title: note.title,
+          description: noteDescription(volumeSlug, note),
+          path: `/notebook/${volumeSlug}/${slug}`,
+        })}
+      />
+      <div className="mx-auto max-w-[680px] px-6 py-16 md:py-24">
+        <NoteHeader note={note} volume={volume} />
 
-      {noteVisual && (
-        <FadeIn
-          onScroll={false}
-          delay={0.3}
-          className={cn("mt-10 max-w-[240px]", noteVisual.className)}
-        >
-          <noteVisual.Component />
+        {noteVisual && (
+          <FadeIn
+            onScroll={false}
+            delay={0.3}
+            className={cn("mt-10 max-w-[240px]", noteVisual.className)}
+          >
+            <noteVisual.Component />
+          </FadeIn>
+        )}
+
+        <FadeIn onScroll={false} delay={0.35} className="mt-12">
+          <NoteRenderer note={note} />
         </FadeIn>
-      )}
 
-      <FadeIn onScroll={false} delay={0.35} className="mt-12">
-        <NoteRenderer note={note} />
-      </FadeIn>
-
-      <NoteNavigation volumeSlug={volume.slug} previous={previous} next={next} />
-    </div>
+        <NoteNavigation volumeSlug={volume.slug} previous={previous} next={next} />
+      </div>
+    </>
   );
 }

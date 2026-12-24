@@ -10,9 +10,11 @@ import { ReadingLayout } from "@/components/becoming/reading/ReadingLayout";
 import { ReflectionBlock } from "@/components/becoming/reading/ReflectionBlock";
 import { StoryRenderer, type MemoryInjection } from "@/components/becoming/reading/StoryRenderer";
 import { SupportingDetails } from "@/components/becoming/reading/SupportingDetail";
+import { JsonLd } from "@/components/shared/JsonLd";
 import { getAdjacentChapters } from "@/content/chaptersMeta";
 import { pageMetadata } from "@/lib/site";
 import { getChapterBySlug, getChapterSlugs } from "@/lib/stories";
+import { articleStructuredData } from "@/lib/structuredData";
 
 type ChapterPageProps = {
   params: Promise<{ slug: string }>;
@@ -27,8 +29,8 @@ export async function generateMetadata({ params }: ChapterPageProps): Promise<Me
   const chapter = getChapterBySlug(slug);
   if (!chapter) return {};
 
-  const title = `${chapter.title} — Becoming | Bibek Sigdel`;
-  const description = chapter.subtitle;
+  const title = `${chapter.title} | Bibek Sigdel — Chapter ${chapter.number}`;
+  const { description } = chapter;
 
   return {
     title,
@@ -63,29 +65,38 @@ export default async function ChapterPage({ params }: ChapterPageProps) {
     : [];
 
   return (
-    <ReadingLayout backgroundTint={chapter.backgroundTint}>
-      <PageNumber number={chapter.number} />
-
-      <ChapterHero
-        number={chapter.number}
-        title={chapter.title}
-        subtitle={chapter.subtitle}
-        readingTime={chapter.readingTime}
+    <>
+      <JsonLd
+        data={articleStructuredData({
+          title: chapter.title,
+          description: chapter.description,
+          path: `/becoming/${chapter.slug}`,
+        })}
       />
+      <ReadingLayout backgroundTint={chapter.backgroundTint}>
+        <PageNumber number={chapter.number} />
 
-      {chapter.supportingDetails && <SupportingDetails details={chapter.supportingDetails} />}
-
-      <div className="mt-12">
-        <StoryRenderer
-          segments={chapter.bodySegments}
-          injections={injections}
-          fallbackVisual={memoryVisual}
+        <ChapterHero
+          number={chapter.number}
+          title={chapter.title}
+          subtitle={chapter.subtitle}
+          readingTime={chapter.readingTime}
         />
-      </div>
 
-      {chapter.reflection && <ReflectionBlock markdown={chapter.reflection} />}
+        {chapter.supportingDetails && <SupportingDetails details={chapter.supportingDetails} />}
 
-      <ChapterEnding current={chapter} next={next} />
-    </ReadingLayout>
+        <div className="mt-12">
+          <StoryRenderer
+            segments={chapter.bodySegments}
+            injections={injections}
+            fallbackVisual={memoryVisual}
+          />
+        </div>
+
+        {chapter.reflection && <ReflectionBlock markdown={chapter.reflection} />}
+
+        <ChapterEnding current={chapter} next={next} />
+      </ReadingLayout>
+    </>
   );
 }
