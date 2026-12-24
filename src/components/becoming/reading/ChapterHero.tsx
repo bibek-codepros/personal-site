@@ -1,4 +1,5 @@
 import { FadeIn } from "@/components/animations/FadeIn";
+import { Byline } from "@/components/shared/Byline";
 import { Divider } from "@/components/shared/Divider";
 import { SiteHeader } from "@/components/shared/SiteHeader";
 
@@ -33,7 +34,9 @@ export function ChapterHero({ number, title, subtitle, readingTime }: ChapterHer
       </FadeIn>
 
       <FadeIn onScroll={false} distance={12} delay={STAGGER * 3} className="mt-4">
-        <p className="text-sm text-muted-foreground">{readingTime} min read</p>
+        <p className="text-sm text-muted-foreground">
+          <Byline /> · {readingTime} min read
+        </p>
       </FadeIn>
 
       <FadeIn onScroll={false} distance={12} delay={STAGGER * 4} className="mt-10">

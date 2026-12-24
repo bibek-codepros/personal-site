@@ -1,4 +1,5 @@
 import { FadeIn } from "@/components/animations/FadeIn";
+import { Byline } from "@/components/shared/Byline";
 import { Divider } from "@/components/shared/Divider";
 import { SiteHeader } from "@/components/shared/SiteHeader";
 
@@ -7,7 +8,7 @@ import type { Note, Volume } from "@/lib/notebook";
 const STAGGER = 0.1;
 
 /** Every note opens the same quiet way — the site header, a category
- *  eyebrow, the title, then chapter/volume/reading-time. Unlike every
+ *  eyebrow, the title, then byline/volume/note/reading-time. Unlike every
  *  other SiteHeader usage, `current` is deliberately left unset here: a
  *  note is several clicks deep into the Notebook, not standing on its
  *  index, so "Notebook" should stay a real link back to it rather than
@@ -34,7 +35,8 @@ export function NoteHeader({ note, volume }: { note: Note; volume: Volume }) {
         delay={STAGGER * 2}
         className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground"
       >
-        <span>Volume {String(volume.number).padStart(2, "0")}</span>
+        <Byline />
+        <span>· Volume {String(volume.number).padStart(2, "0")}</span>
         <span>· Note {String(note.chapter).padStart(2, "0")}</span>
         {note.readingTime && <span>· {note.readingTime}</span>}
       </FadeIn>

@@ -23,12 +23,12 @@ export function Footer() {
         <div className="py-24 md:py-28">
           <Link
             href="/"
-            aria-label="Back to Home"
+            aria-label="Bibek Sigdel, back to Home"
             className="inline-flex rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-secondary"
           >
             <Image
               src="/brand/bibek-dark.svg"
-              alt=""
+              alt="Bibek Sigdel"
               width={483}
               height={100}
               className="h-5 w-auto"
