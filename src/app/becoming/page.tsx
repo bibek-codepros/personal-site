@@ -5,7 +5,7 @@ import { BecomingEntry } from "@/components/becoming/reading/BecomingEntry";
 import { CHAPTERS_META } from "@/content/chaptersMeta";
 import { pageMetadata } from "@/lib/site";
 
-const title = "Becoming | Bibek Sigdel";
+const title = "Becoming — The Story of Bibek Sigdel";
 const description =
   "None of us become who we are overnight. This is the story of how I slowly became the person I'm still becoming.";
 

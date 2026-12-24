@@ -32,7 +32,8 @@ export function ChapterCard({
         href={href}
         className="group block rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
       >
-        <div className="max-w-[190px]">
+        {/* Decorative here: the link is named by its chapter, not its icon. */}
+        <div className="max-w-[190px]" aria-hidden="true">
           {Illustration ? <Illustration /> : <IllustrationFrame />}
         </div>
         <p className="mt-5 font-mono text-xs tracking-wide text-muted-foreground uppercase">

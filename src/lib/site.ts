@@ -9,6 +9,13 @@ export const SITE_URL = "https://itsbibek.com";
 
 const SITE_NAME = "HOME";
 
+/** The homepage's own title and description, shared by the root layout's
+ *  metadata and the structured data so the two always agree. */
+export const HOME_TITLE = "Bibek Sigdel | HOME — A Digital Memoir";
+export const HOME_SHARE_TITLE = "HOME — A Digital Memoir by Bibek Sigdel";
+export const HOME_DESCRIPTION =
+  "A digital memoir by Bibek Sigdel, written in Kathmandu — the people, places, failures and little decisions that made him. Not a portfolio. Not a résumé.";
+
 /**
  * The one shared social-preview image, used identically across every
  * page's `openGraph`/`twitter` metadata. Personal narrative sites don't

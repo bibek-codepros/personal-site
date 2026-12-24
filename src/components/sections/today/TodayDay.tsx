@@ -26,7 +26,7 @@ const rvDelay = (index: number) =>
  *
  * Hydration: the server can't know the reader's moment, so both the clock
  * text and the lit band start as null — server HTML and the first client
- * render agree ("—", nothing lit) — and are filled in by an effect after
+ * render agree ("Kathmandu" alone, nothing lit) — and are filled in by an effect after
  * mount, then every 20 seconds.
  *
  * The lit fragment is marked with `data-now`, never a className change:
@@ -133,7 +133,7 @@ export function TodayDay() {
             aria-hidden="true"
             className={cn(styles.dot, "relative -top-px h-[5px] w-[5px] flex-none rounded-full bg-[var(--gold)]")}
           />
-          <span>Kathmandu &middot; {time ?? "—"}</span>
+          <span>Kathmandu{time && ` · ${time}`}</span>
         </p>
       </div>
 

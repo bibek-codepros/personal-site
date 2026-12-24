@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import type { CSSProperties, ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
@@ -148,11 +148,16 @@ export function CarryingItem({
 
       <h3 className="font-heading text-[27px] leading-[1.24] font-normal tracking-[-0.01em] text-foreground md:text-[36px] xl:text-[42px]">
         {thought.headline.map((line, lineIndex) => (
-          <span key={line} className={styles.ln}>
-            <span style={{ "--d": `${lineIndex * 0.09}s` } as CSSProperties}>
-              {line}
+          <Fragment key={line}>
+            {/* Not visible between block lines, but without it the words
+                either side run together as text ("remembershow"). */}
+            {lineIndex > 0 && " "}
+            <span className={styles.ln}>
+              <span style={{ "--d": `${lineIndex * 0.09}s` } as CSSProperties}>
+                {line}
+              </span>
             </span>
-          </span>
+          </Fragment>
         ))}
       </h3>
 

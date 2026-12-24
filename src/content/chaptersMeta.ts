@@ -57,6 +57,9 @@ export type ChapterMeta = {
   title: string;
   /** The emotional question this chapter answers — used as its subtitle. */
   subtitle: string;
+  /** Search and share description. Never shown on the page; states only
+   *  what the chapter itself says. */
+  description: string;
   backgroundTint: string;
   /** Omitted entirely where no existing illustration fits — never a
    *  placeholder or an invented symbol just to fill the slot. */
@@ -75,6 +78,8 @@ export const CHAPTERS_META: ChapterMeta[] = [
     number: 1,
     title: "Where It All Began",
     subtitle: "Where did curiosity begin?",
+    description:
+      "When I was around twelve, my mother owned a small Nokia phone. I opened every menu and pressed every button. It began with curiosity, long before I knew what HTML was.",
     backgroundTint: "#faf8f5",
     illustrationKey: "nokia",
     memoryBlocks: [
@@ -95,6 +100,8 @@ export const CHAPTERS_META: ChapterMeta[] = [
     number: 2,
     title: "The Dream",
     subtitle: "What happens when a dream doesn't choose you back?",
+    description:
+      "For as long as I could remember, I wanted to become an Army Officer. Three attempts, three interview rooms, and the question that came after: if not this, then what?",
     backgroundTint: "#f8f6f2",
     illustrationKey: "closedDoor",
     memoryBlocks: [
@@ -126,6 +133,8 @@ export const CHAPTERS_META: ChapterMeta[] = [
     number: 3,
     title: "Starting Again",
     subtitle: "What happened when the original dream ended?",
+    description:
+      "I chose Networking because programming felt impossible. Then I joined Code Pros, copied a teammate's HTML file, and slowly stopped copying and started building.",
     backgroundTint: "#f7f8f3",
     illustrationKey: "html",
     memoryBlocks: [
@@ -147,6 +156,8 @@ export const CHAPTERS_META: ChapterMeta[] = [
     number: 4,
     title: "The Place That Believed In Me",
     subtitle: "Who believed in me before I believed in myself?",
+    description:
+      "I thought I had simply joined a company. At Code Pros, people saw potential in me long before I could clearly see it in myself.",
     backgroundTint: "#f6f6f5",
     illustrationKey: "workspace",
     memoryBlocks: [
@@ -168,6 +179,8 @@ export const CHAPTERS_META: ChapterMeta[] = [
     number: 5,
     title: "Leading Beyond Code",
     subtitle: "What does leadership actually mean?",
+    description:
+      "Writing code has answers. People rarely do. On listening, making mistakes, and leadership that feels like standing slightly behind everyone else.",
     backgroundTint: "#f5f7f8",
     illustrationKey: "compass",
     pullQuote: {
@@ -188,6 +201,8 @@ export const CHAPTERS_META: ChapterMeta[] = [
     number: 6,
     title: "No Room For Me",
     subtitle: "What do you fear when the fear changes shape?",
+    description:
+      "A bad landing while playing futsal, a complete ACL tear, and the week every bed at the Trauma Centre was taken. There was only one question left: would I get a bed?",
     backgroundTint: "#f5f4f2",
     illustrationKey: "wristband",
   },
@@ -198,6 +213,8 @@ export const CHAPTERS_META: ChapterMeta[] = [
     number: 7,
     title: "Room, Kitchen, Bathroom",
     subtitle: "How small can a world become?",
+    description:
+      "For two months after surgery, my whole world was a room, a kitchen, and a bathroom. Dashain and Tihar came and went. Through all of it, my mum was there.",
     backgroundTint: "#f6f6f4",
     illustrationKey: "room",
   },
@@ -207,6 +224,8 @@ export const CHAPTERS_META: ChapterMeta[] = [
     number: 8,
     title: "Window Seat",
     subtitle: "When did life begin making sense?",
+    description:
+      "The first time I left Nepal, through Singapore to Bali. What I remember most isn't the beaches. It's the airplane window, and how far I had already come.",
     backgroundTint: "#f6f8fa",
     illustrationKey: "windowSeat",
     memoryBlocks: [
@@ -233,6 +252,8 @@ export const CHAPTERS_META: ChapterMeta[] = [
     number: 9,
     title: "Still Becoming",
     subtitle: "What am I still searching for?",
+    description:
+      "On success that looks like a family dinner, the one thing that scares me today, why I built HOME, and why maybe none of us are ever finished.",
     backgroundTint: "#faf6ee",
     illustrationKey: "desk",
     pullQuote: {
